@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191c18">
+<meta name="description" content="Электронное меню. Напитки, товары для дома, игры и декор.">
+<title>Электронное меню</title>
+<link rel="stylesheet" href="style.css">
+<script src="items.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="wrap top">
+  <a class="brand" href="./" id="brand"><span class="mark" aria-hidden="true">✦</span><span id="brand-label">Меню</span></a>
+  <div class="language" aria-label="Язык / Language"><button type="button" lang="ru" data-lang="ru">RU</button><button type="button" lang="en" data-lang="en">EN</button></div>
+</div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">Электронное меню</h1>
+    <p id="subtitle">Напитки, товары для дома, игры и декор.</p>
+  </section>
+  <section class="catalog" aria-label="Каталог">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="items"></div>
+  </section>
+  <noscript>Для просмотра каталога включите JavaScript. Enable JavaScript to view the catalog.</noscript>
+</main>
+<footer class="wrap footer" id="footer"></footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <button type="button" id="close" class="close" autofocus>×</button>
+  <img id="large-photo" alt="">
+  <p id="viewer-title"></p>
+</dialog>
+</body>
+</html>
