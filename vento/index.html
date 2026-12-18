@@ -6,6 +6,20 @@
 header select{font-size:14px;font-weight:600;max-width:none;padding:8px;cursor:pointer;background:#fff;border-color:#cdd8cc}
 header h1{margin-right:auto}header{gap:6px}
 @media(max-width:540px){header small{display:none}header h1{font-size:34px}header select,#lang{padding:5px;font-size:13px}}
+
+article.withPhoto{grid-template-columns:clamp(76px,22vw,106px) minmax(0,1fr) auto;gap:6px 12px}
+.withPhoto h3,.withPhoto i{overflow-wrap:anywhere}
+article .photo{grid-row:1/3;width:100%;aspect-ratio:1;padding:0;margin:0;overflow:hidden;border-radius:16px;background:#eeeada}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.withPhoto p,.withPhoto ul{grid-column:2/-1}
+dialog{border:0;border-radius:20px;padding:12px;width:min(90vw,352px);background:#faf8ef;color:inherit;text-align:center}
+dialog::backdrop{background:#082927bf}
+dialog img{width:100%;border-radius:12px}
+dialog button{position:absolute;top:20px;right:20px;background:#fff;font-size:22px;width:44px;padding:0}
+dialog p{font-size:13px}
+#note{font-size:13px}
+@media(max-width:480px){article.withPhoto{gap:8px;grid-template-columns:clamp(76px,24vw,100px) minmax(0,1fr) auto}.withPhoto p,.withPhoto ul{grid-column:1/-1}.withPhoto h3{font-size:16px}.withPhoto i{font-size:15px}article .photo{grid-row:auto}.withPhoto strong{font-size:13px}}
+@media(max-width:365px){article.withPhoto{grid-template-columns:82px 1fr}.withPhoto .photo{grid-row:1/3}.withPhoto .money{display:flex;align-items:center;justify-content:space-between}.money button{margin:-8px -8px -8px 0}.withPhoto h3{font-size:15px}}
 </style>
 <header><h1>Vento<small>RESTAURANT</small></h1><select id="lang"><option value="0">Русский</option><option value="2">Tiếng Việt</option><option value="1">English</option></select><select id="currency"><option value="VND">₫ VND</option><option value="USD">$ USD</option><option value="RUB">₽ RUB</option></select></header>
 <main><div class="hero"><svg viewBox="0 0 490 200" aria-hidden="true">
@@ -17,8 +31,8 @@ header h1{margin-right:auto}header{gap:6px}
 <path stroke="#c0ede0" stroke-width="2" d="M215 153h47m-28 15h46m98 7h48m-20 9h66m-32-44h38"/><path fill="url(#fade)" d="M0 0H490V200H0Z"/></svg>
 <span>ONG LANG BEACH · PHÚ QUỐC</span><b id="title">Меню</b><button id="happy">Happy Hour · 12:00–16:00</button></div></main>
 <aside><div class="tools"><input id="q" type="search"><button id="fav"></button><nav></nav></div></aside>
-<main><p id="info" aria-live="polite"></p><div id="list"></div></main>
-<footer>Vento Restaurant · Ong Lang Beach<br>Phú Quốc, Vietnam<br><br><a href="https://wa.me/84772393686">WhatsApp +84 77 239 3686</a></footer>
+<main><p id="info" aria-live="polite"></p><p id="note"></p><div id="list"></div></main>
+<dialog id="zoom" aria-labelledby="caption"><img id="large" alt=""><button onclick="this.closest('dialog').close()">×</button><h3 id="caption"></h3><p id="notice"></p></dialog><footer><a href="vento.png" download>QR · PNG</a><br><br>Vento Restaurant · Ong Lang Beach<br>Phú Quốc, Vietnam<br><br><a href="https://wa.me/84772393686">WhatsApp +84 77 239 3686</a></footer>
 <script>
 const raw=`
 #Фирменные блюда|House specials|Món đặc biệt
@@ -184,7 +198,9 @@ const raw=`
 `.trim(), groups=[], $=id=>document.getElementById(id), q=$('q'), nav=document.querySelector('nav'), fav=$('fav')
 let l=0, category=-1, only=false, saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.vento1||'[]'));l=[0,1,2].includes(+localStorage.ventoLang)?+localStorage.ventoLang:0}catch{}
-raw.split('\n').forEach((s,id)=>{if(s.startsWith('#'))groups.push({names:s.slice(1).split('|'),items:[]});else groups.at(-1).items.push({id,a:s.split('|')})})
+let dishIndex=0
+const specials=[29,31,79,35,34,40,80,46,28]
+raw.split('\n').forEach((s,id)=>{if(s.startsWith('#'))groups.push({names:s.slice(1).split('|'),items:[]});else {dishIndex++;groups.at(-1).items.push({id,a:s.split('|'),photo:dishIndex<=78?dishIndex:specials[dishIndex-120]})}})
 const t=(a,b,c)=>[a,b,c][l], norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
 function choose(n,stars=false){category=n;only=stars;q.value='';render();document.querySelector('aside').scrollIntoView()}
 const lang=$('lang'), currency=$('currency')
@@ -214,7 +230,12 @@ async function refresh(){
  }
  }catch{}
 }
+const zoom=$('zoom')
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 function render(){
+$('notice').textContent=$('note').textContent=t('Фотоиллюстрации созданы с помощью ИИ. Подача может отличаться.','AI-generated food illustrations. Actual presentation may vary.','Hình ảnh minh họa do AI tạo. Cách trình bày thực tế có thể khác.')
+zoom.querySelector('button').ariaLabel=t('Закрыть','Close','Đóng')
+
 document.documentElement.lang=t('ru','en','vi');lang.value=l;lang.setAttribute('aria-label',t('Язык','Language','Ngôn ngữ'));currency.setAttribute('aria-label',t('Валюта','Currency','Tiền tệ'));$('happy').textContent=groups[18].names[l];$('title').textContent=t('Меню','Menu','Thực đơn')
 q.placeholder=t('Найти блюдо или ингредиент','Find a dish or ingredient','Tìm món hoặc nguyên liệu');q.setAttribute('aria-label',q.placeholder)
 fav.textContent='♥ '+saved.size;fav.setAttribute('aria-label',t('Избранное','Favourites','Yêu thích'));fav.setAttribute('aria-pressed',only)
@@ -223,7 +244,7 @@ nav.innerHTML='<select aria-label="'+t('Разделы','Categories','Danh mục
 nav.firstChild.onchange=e=>choose(+e.target.value)
 for(let i of [-1,8,5,10,14,18,...groups.map((g,i)=>i).filter(i=>![8,5,10,14,18].includes(i))]){
 let b=document.createElement('button');b.textContent=names[i+1];b.setAttribute('aria-pressed',i===category&&!only);b.onclick=()=>choose(i);nav.append(b)}
-let current=nav.querySelector('[aria-pressed=true]');nav.scrollLeft=current?Math.max(0,current.offsetLeft-nav.offsetLeft-140):0
+let current=nav.querySelector('[aria-pressed=true]');nav.scrollLeft=current&&category!==-1?Math.max(0,current.offsetLeft-nav.offsetLeft-140):0
 let count=0,html=''
 groups.forEach(({names,items},i)=>{
 if(category!==-1&&category!==i)return
@@ -233,11 +254,12 @@ count+=rows.length
 html+='<h2>'+names[l]+'</h2>'
 if(i===19)html+='<p>'+t('Цифры на табличках приведены как на витрине. Уточните у официанта единицу расчёта, цену и наличие.','Numbers as displayed. Ask your server about units, prices and availability.','Số ghi trên bảng. Vui lòng hỏi nhân viên về đơn vị tính, giá và món còn bán.')+'</p>'
 html+='<section>'
-for(let {id,a} of rows){
+for(let {id,a,photo} of rows){
 let [price,vi]=a,name=a[l===2?7:2+l],desc=a[l===2?8:4+l],v=a[6]?a[6].split(';'):null
 if(l===2){vi='';if(v)v=[]}let star=saved.has(id)
 let cost=price.startsWith('?')?price.slice(1)||t('Уточнить','Ask','Hỏi giá'):costOf(price)
-html+='<article><div><h3>'+name+'</h3>'+(vi?'<i lang="vi">'+vi+'</i>':'')+'</div><div><strong>'+cost+'</strong><button data-id="'+id+'" aria-label="'+t('Избранное','Favourite','Yêu thích')+' · '+name+'" aria-pressed="'+star+'">'+(star?'♥':'♡')+'</button></div>'
+let thumb=photo?'<button class="photo" aria-label="'+t('Увеличить','Enlarge','Phóng to')+' · '+name+'"><img loading="lazy" decoding="async" src="food/'+photo+'.webp" alt="'+name+'"></button>':''
+html+='<article class="'+(photo?'withPhoto':'')+'">'+thumb+'<div><h3>'+name+'</h3>'+(vi?'<i lang="vi">'+vi+'</i>':'')+'</div><div class="money"><strong>'+cost+'</strong><button data-id="'+id+'" aria-label="'+t('Избранное','Favourite','Yêu thích')+' · '+name+'" aria-pressed="'+star+'">'+(star?'♥':'♡')+'</button></div>'
 if(v)html+='<ul>'+desc.split(';').map((d,j)=>'<li>'+d+(v[j]?'<i lang="vi">'+v[j]+'</i>':'')+'</li>').join('')+'</ul>'
 else if(desc)html+='<p>'+desc+'</p>'
 if(price==='?')html+='<p>'+t('Уточнить у официанта','Ask your server','Vui lòng hỏi nhân viên')+'</p>'
@@ -250,7 +272,9 @@ if(currency.value!=='VND'){
 }
 $('list').innerHTML=html||'<h2>'+t('Здесь пока пусто','Nothing here yet','Chưa có món nào')+'</h2><button onclick="choose(-1)">'+t('Всё меню','Full menu','Xem thực đơn')+'</button>'
 }
-$('list').onclick=e=>{if(!e.target.dataset.id)return;let id=+e.target.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.vento1=JSON.stringify([...saved])}catch{}render()}
+$('list').onclick=e=>{const image=e.target.closest('.photo')?.querySelector('img')
+if(image){$('large').src=image.src;$('caption').textContent=image.alt;zoom.showModal();return}
+if(!e.target.dataset.id)return;let id=+e.target.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.vento1=JSON.stringify([...saved])}catch{}render()}
 q.oninput=()=>{category=-1;only=false;render();document.querySelector('aside').scrollIntoView()}
 fav.onclick=()=>choose(-1,!only);$('happy').onclick=()=>choose(18)
 lang.onchange=()=>{l=+lang.value;try{localStorage.ventoLang=l}catch{}render()}
