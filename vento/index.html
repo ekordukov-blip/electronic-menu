@@ -20,16 +20,20 @@ dialog p{font-size:13px}
 #note{font-size:13px}
 @media(max-width:480px){article.withPhoto{gap:8px;grid-template-columns:clamp(76px,24vw,100px) minmax(0,1fr) auto}.withPhoto p,.withPhoto ul{grid-column:1/-1}.withPhoto h3{font-size:16px}.withPhoto i{font-size:15px}article .photo{grid-row:auto}.withPhoto strong{font-size:13px}}
 @media(max-width:365px){article.withPhoto{grid-template-columns:82px 1fr}.withPhoto .photo{grid-row:1/3}.withPhoto .money{display:flex;align-items:center;justify-content:space-between}.money button{margin:-8px -8px -8px 0}.withPhoto h3{font-size:15px}}
+
+.hero{height:clamp(240px,42vw,398px);padding:clamp(16px,3vw,32px);justify-content:flex-end;background:#23322b;color:white}
+.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:'';background:linear-gradient(transparent 35%,rgba(6,19,16,.18) 48%,rgba(6,19,16,.94));z-index:-1}
+.hero span{letter-spacing:1.6px;font-size:10px;text-shadow:0 1px 4px #000}
+.hero b{font:normal clamp(25px,4.2vw,42px)/1.08 Georgia;letter-spacing:-.6px;margin-top:7px;text-wrap:balance}
+.menurow{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:4px}
+.menurow b{font:normal clamp(21px,5vw,32px) Georgia}
+#happy{background:#143e3d;color:white;font-size:clamp(12px,2.9vw,15px);padding:8px 12px}
+@media(max-width:500px){.hero img{object-position:42% center}.hero:after{background:linear-gradient(transparent 34%,rgba(6,19,16,.5) 62%,rgba(6,19,16,.96))}}
 </style>
 <header><h1>Vento<small>RESTAURANT</small></h1><select id="lang"><option value="0">Русский</option><option value="2">Tiếng Việt</option><option value="1">English</option></select><select id="currency"><option value="VND">₫ VND</option><option value="USD">$ USD</option><option value="RUB">₽ RUB</option></select></header>
-<main><div class="hero"><svg viewBox="0 0 490 200" aria-hidden="true">
-<defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#72c6b7"/><stop offset="1" stop-color="#198985"/></linearGradient><linearGradient id="fade"><stop stop-color="#fee4b8"/><stop offset=".53" stop-color="#fee4b8" stop-opacity="0"/></linearGradient></defs>
-<circle cx="332" cy="104" r="64" fill="#f67d50"/><path fill="#689b89" d="M166 128Q234 105 246 110T283 117L314 128M374 128Q403 104 430 101T490 72V130"/><path fill="#155951" d="M390 128Q421 119 437 107T490 98V134"/><path fill="url(#sea)" d="M0 126H490V200H0Z"/>
-<path stroke="#ffdf9d" stroke-width="3" stroke-linecap="round" d="M281 129h100m-79 6h63m-46 6h35m-57 7h43m6 0h22m-50 8h42m-60 9h28m8 0h12m-40 13h30m-2 11h21"/>
-<path fill="#103f41" d="M375 161Q409 166 446 157L435 169H387ZM408 157L409 85L377 157Z"/><path fill="#fff7dd" d="M412 154L412 92Q433 119 440 151Z"/>
-<path stroke="#104543" fill="none" stroke-width="2" d="M244 50q9 0 14 6q3-9 13-12m4 23q6 0 10 4q3-6 9-7m119-27q8-4 14 1q1-7 10-10"/>
-<path stroke="#c0ede0" stroke-width="2" d="M215 153h47m-28 15h46m98 7h48m-20 9h66m-32-44h38"/><path fill="url(#fade)" d="M0 0H490V200H0Z"/></svg>
-<span>ONG LANG BEACH · PHÚ QUỐC</span><b id="title">Меню</b><button id="happy">Happy Hour · 12:00–16:00</button></div></main>
+<main><div class="hero"><img src="boat.webp" fetchpriority="high" alt="" id="boat">
+<span>ONG LANG BEACH · PHÚ QUỐC</span><b id="title">Свежая рыба, креветки и лобстеры</b></div><div class="menurow"><b id="menuTitle">Меню</b><button id="happy">Happy Hour · 12:00–16:00</button></div></main>
 <aside><div class="tools"><input id="q" type="search"><button id="fav"></button><nav></nav></div></aside>
 <main><p id="info" aria-live="polite"></p><p id="note"></p><div id="list"></div></main>
 <dialog id="zoom" aria-labelledby="caption"><img id="large" alt=""><button onclick="this.closest('dialog').close()">×</button><h3 id="caption"></h3><p id="notice"></p></dialog><footer><a href="vento.png" download>QR · PNG</a><br><br>Vento Restaurant · Ong Lang Beach<br>Phú Quốc, Vietnam<br><br><a href="https://wa.me/84772393686">WhatsApp +84 77 239 3686</a></footer>
@@ -236,7 +240,9 @@ function render(){
 $('notice').textContent=$('note').textContent=t('Фотоиллюстрации созданы с помощью ИИ. Подача может отличаться.','AI-generated food illustrations. Actual presentation may vary.','Hình ảnh minh họa do AI tạo. Cách trình bày thực tế có thể khác.')
 zoom.querySelector('button').ariaLabel=t('Закрыть','Close','Đóng')
 
-document.documentElement.lang=t('ru','en','vi');lang.value=l;lang.setAttribute('aria-label',t('Язык','Language','Ngôn ngữ'));currency.setAttribute('aria-label',t('Валюта','Currency','Tiền tệ'));$('happy').textContent=groups[18].names[l];$('title').textContent=t('Меню','Menu','Thực đơn')
+document.documentElement.lang=t('ru','en','vi');lang.value=l;lang.setAttribute('aria-label',t('Язык','Language','Ngôn ngữ'));currency.setAttribute('aria-label',t('Валюта','Currency','Tiền tệ'));$('happy').textContent=groups[18].names[l];$('title').textContent=t('Свежая рыба, креветки и лобстеры','Fresh fish, prawns & lobsters','Cá, tôm và tôm hùm tươi sống')
+$('boat').alt=t('Витрина в лодке со свежей рыбой и креветками на льду','Boat display with fresh fish and prawns on ice','Thuyền trưng bày cá và tôm tươi trên đá')
+$('menuTitle').textContent=t('Меню','Menu','Thực đơn')
 q.placeholder=t('Найти блюдо или ингредиент','Find a dish or ingredient','Tìm món hoặc nguyên liệu');q.setAttribute('aria-label',q.placeholder)
 fav.textContent='♥ '+saved.size;fav.setAttribute('aria-label',t('Избранное','Favourites','Yêu thích'));fav.setAttribute('aria-pressed',only)
 let names=[t('Все','All','Tất cả'),...groups.map(g=>g.names[l])]
