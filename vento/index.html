@@ -1,0 +1,222 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8ef"><title>Vento Restaurant · Ong Lang Beach · Menu</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf8ef;color:#133f3e;font:16px/1.45 system-ui}header,main,footer,.tools{max-width:960px;margin:auto;padding:0 5%}header{display:flex;align-items:center;justify-content:space-between;height:72px}h1{font:italic 42px Georgia;margin:0;letter-spacing:-2px}small{font:600 10px system-ui;letter-spacing:2px;margin-left:10px}button,input,select{color:inherit;font:inherit;border:1px solid #d8ded1;background:transparent;border-radius:24px;padding:9px 14px;min-height:44px;cursor:pointer}button:hover,select:hover{background:#eeeada}#lang{font-size:14px;font-weight:bold}.hero{position:relative;overflow:hidden;background:#fee4b8;border-radius:22px;height:200px;display:flex;flex-direction:column;justify-content:center;padding:24px;isolation:isolate}.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}.hero b{font:normal 50px Georgia;letter-spacing:-2px}.hero span{font-size:11px;font-weight:bold;letter-spacing:1px}.hero button{width:max-content;background:#143e3d;color:white;border:0;font-size:14px;margin-top:14px}aside{position:sticky;top:0;background:#faf8ef;z-index:1;border-bottom:1px solid #dedfd1}.tools{padding-block:14px;display:grid;gap:12px;grid-template-columns:1fr auto}input{min-width:0;width:100%;background:white;cursor:text}nav{grid-column:1/-1;display:flex;gap:8px;overflow:auto;scrollbar-width:none}nav button,select{font-size:14px;white-space:nowrap}select{max-width:45%;background:#f1eee2}button[aria-pressed=true]{background:#125751;color:white;border-color:transparent}h2{font:normal 32px Georgia;margin:30px 0 4px}article{padding:20px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;border-bottom:1px solid #dfdfd1;align-items:start}h3{margin:0;font:600 18px/1.3 system-ui}i{display:block;color:#14736a;font:italic 17px Georgia;margin-top:5px}p,ul{margin:4px 0;color:#52635e;font-size:15px;grid-column:1/-1}ul{padding-left:20px}li{margin-bottom:9px}strong{color:#994426;white-space:nowrap}article button{border:0;display:block;margin:0 -10px -10px auto;font-size:22px;line-height:1;padding:8px;width:44px}article button[aria-pressed=true]{background:transparent;color:#b64026}footer{text-align:center;padding-block:48px}a{color:inherit}#fav{font-weight:bold}#info{margin-top:18px;font-size:14px}section{display:grid;gap:0 36px}
+@media(min-width:800px){section{grid-template-columns:1fr 1fr}.hero{padding:44px}.hero b{font-size:62px}header,main,footer,.tools{padding-inline:28px}}
+@media(max-width:620px){.hero{height:182px;padding:18px;justify-content:flex-start}.hero svg{height:78%;right:-30px}.hero b{font-size:42px;margin-top:5px}.hero button{font-size:12px;padding:8px 11px}.hero span{font-size:10px}small{letter-spacing:1px}h3{font-size:16px}strong{font-size:14px}h2{font-size:28px}}
+</style>
+<header><h1>Vento<small>RESTAURANT</small></h1><button id="lang">EN</button></header>
+<main><div class="hero"><svg viewBox="0 0 490 200" aria-hidden="true">
+<defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#72c6b7"/><stop offset="1" stop-color="#198985"/></linearGradient><linearGradient id="fade"><stop stop-color="#fee4b8"/><stop offset=".53" stop-color="#fee4b8" stop-opacity="0"/></linearGradient></defs>
+<circle cx="332" cy="104" r="64" fill="#f67d50"/><path fill="#689b89" d="M166 128Q234 105 246 110T283 117L314 128M374 128Q403 104 430 101T490 72V130"/><path fill="#155951" d="M390 128Q421 119 437 107T490 98V134"/><path fill="url(#sea)" d="M0 126H490V200H0Z"/>
+<path stroke="#ffdf9d" stroke-width="3" stroke-linecap="round" d="M281 129h100m-79 6h63m-46 6h35m-57 7h43m6 0h22m-50 8h42m-60 9h28m8 0h12m-40 13h30m-2 11h21"/>
+<path fill="#103f41" d="M375 161Q409 166 446 157L435 169H387ZM408 157L409 85L377 157Z"/><path fill="#fff7dd" d="M412 154L412 92Q433 119 440 151Z"/>
+<path stroke="#104543" fill="none" stroke-width="2" d="M244 50q9 0 14 6q3-9 13-12m4 23q6 0 10 4q3-6 9-7m119-27q8-4 14 1q1-7 10-10"/>
+<path stroke="#c0ede0" stroke-width="2" d="M215 153h47m-28 15h46m98 7h48m-20 9h66m-32-44h38"/><path fill="url(#fade)" d="M0 0H490V200H0Z"/></svg>
+<span>ONG LANG BEACH · PHÚ QUỐC</span><b id="title">Меню</b><button id="happy">Happy Hour · 12:00–16:00</button></div></main>
+<aside><div class="tools"><input id="q" type="search"><button id="fav"></button><nav></nav></div></aside>
+<main><p id="info" aria-live="polite"></p><div id="list"></div></main>
+<footer>Vento Restaurant · Ong Lang Beach<br>Phú Quốc, Vietnam<br><br><a href="https://wa.me/84772393686">WhatsApp +84 77 239 3686</a></footer>
+<script>
+const raw=`
+#Фирменные блюда|House specials
+115|Bánh Xèo|Хрустящий блин с овощами|Sizzling vegetable pancake|Грибы, лук, ростки сои|Mushrooms, onions, soybean sprouts
+175|Bánh Xèo Tôm|Хрустящий блин с креветками|Sizzling shrimp pancake|Креветки, грибы, лук, ростки сои|Shrimp, mushrooms, onions, soybean sprouts
+299|Cá Hồi Sốt Cam|Лосось в апельсиновом соусе|Salmon in orange sauce|Обжаренное филе с овощами и спагетти|Pan-seared fillet with vegetables and spaghetti
+185|Cá Hồng Sốt Chua Ngọt|Красный люциан в кисло-сладком соусе|Sweet and sour red snapper|Рис на пару и салат|Steamed rice and salad
+185|Cá Thu Sốt Cà Chua|Скумбрия в томатном соусе|Mackerel in tomato sauce|Рис на пару и салат|Steamed rice and salad
+185|Cá Hồng Sốt Me|Красный люциан с тамариндом|Red snapper in tamarind sauce|Рис на пару и салат|Steamed rice and salad
+220|Cá Bớp Sốt sa tế|Жареная кобия в остром соусе сате|Fried cobia in spicy satay sauce|Рис на пару и салат|Steamed rice and salad
+690|Tôm Hùm Sốt PESTO|Лобстер на гриле с песто|Grilled lobster with pesto|Спагетти, салат и картофель дольками|Spaghetti, salad and potato wedges
+255|Hải sản Sốt PESTO|Морепродукты на гриле с песто|Grilled seafood with pesto|Спагетти и салат|Spaghetti and salad
+220|Hải sản xào chua ngọt|Креветки и кальмары в кисло-сладком соусе|Sweet and sour shrimp and squid|Рис на пару и салат|Steamed rice and salad
+165|Cơm Chiên Tôm Dứa|Жареный рис с креветками и ананасом|Pineapple fried rice with shrimp|С салатом|With salad
+180|Tôm Sốt Bơ Tỏi|Креветки в чесночном масле|Garlic butter shrimp|С багетом|With baguette
+249|Bò Bít Tết|Говяжий стейк|Beef steak|Салат, картофель фри и соус на выбор — перечный или грибной|Salad, fries and your choice of peppercorn or mushroom sauce
+195|Bò Sốt Tiêu Xanh|Говядина с зелёным перцем|Sautéed beef with green pepper|Филе, сладкий перец, морковь, зелёный перец, лук и рис на пару|Fillet, bell pepper, carrot, green pepper, onion and steamed rice
+195|Gà Nướng Hương Thảo|Куриные бёдра с розмарином|Roasted chicken thighs with rosemary|Рис на пару, салатный микс и копчёный соус BBQ|Steamed rice, mixed salad and smoky BBQ sauce
+#Салаты|Salads
+135|Gỏi đu đủ với tôm|Салат из зелёной папайи|Green papaya salad|Креветки или говядина, свежий чили и зелень|Shrimp or beef, fresh chili and herbs
+155||Цезарь|Caesar salad|Курица или креветки, заправка с анчоусами, гренки, бекон и пармезан|Chicken or shrimp, anchovy dressing, croutons, bacon and parmesan
+135|Gỏi xoài với tôm|Салат из манго с креветками|Mango salad with prawns|Свинина, зелёное манго, морковь, чили, зелень и креветочные крекеры|Pork, green mango, carrot, chili, herbs and shrimp crackers
+120|Salad Cá Ngừ|Салат с тунцом|Tuna salad|Репчатый и красный лук, маслины и томаты черри|Onions, red onions, black olives and cherry tomatoes
+#Закуски|Starters
+155|Tôm chiên xù|Креветки темпура|Prawn tempura
+185|Hải sản chiên xù|Морепродукты темпура|Seafood tempura
+120|Chả giò hải sản|Жареные спринг-роллы с морепродуктами|Fried seafood spring rolls|Кальмар, креветки и морковь в рисовой бумаге|Squid, prawns and carrot in rice paper
+115|Chả giò thịt|Жареные спринг-роллы со свининой|Fried pork spring rolls|Свиной фарш, морковь, грибы. Кисло-сладкий соус отдельно|Minced pork, carrot, mushrooms and sweet and sour sauce on the side
+55|Bánh mì bơ tỏi|Запечённый хлеб с чесноком|Garlic bread
+65|Khoai tây chiên|Картофель фри|French fries
+85|Gỏi cuốn Tôm|Свежие спринг-роллы с креветками|Fresh prawn spring rolls|Рисовая лапша и овощи|Rice noodles and vegetables
+#Супы|Soups
+125|Súp kem cà chua|Томатный крем-суп|Cream of tomato soup|С кориандром|With coriander
+180|Súp Tom Yum Kiểu Thái|Тайский том ям|Thai Tom Yum|Со свежей лапшой|With fresh noodles
+120|Phở bò|Фо с говядиной и рисовой лапшой|Beef rice noodle soup
+120|Phở gà|Фо с курицей и рисовой лапшой|Chicken rice noodle soup
+180|Phở hải sản|Фо с морепродуктами|Seafood pho|Рисовая лапша, креветки, кальмар и свежая местная зелень|Rice noodles, shrimp, squid and fresh local herbs
+175|Canh chua cá|Кисло-сладкий суп с рыбой|Sweet and sour fish soup|Томаты, ананас, бобовые ростки, бамия и кориандр|Tomato, pineapple, bean sprouts, okra and coriander
+#Основные блюда|Main courses
+145|Mì trứng xào thịt bò|Жареная яичная лапша с говядиной|Stir-fried egg noodles with beef|Морковь и бок-чой|Carrot and bok choy
+165|Cơm chiên hải sản|Жареный рис с морепродуктами|Seafood fried rice
+140|Cơm chiên Gà hoặc Bò|Жареный рис с курицей или говядиной|Chicken or beef fried rice
+155|Cà ry Gà ăn kèm cơm|Куриное карри с рисом на пару|Chicken curry with steamed rice
+185|Cà ry tôm ăn kèm cơm|Карри с креветками и рисом на пару|Shrimp curry with steamed rice
+185|Cà ry cá ăn kèm cơm|Рыбное карри с рисом на пару|Fish curry with steamed rice
+145|Thịt và đậu hũ sốt cà chua|Свинина и тофу в томатном соусе|Pork and tofu in tomato sauce
+125|Bún thịt nướng|Рисовая лапша со свининой|Rice vermicelli with pork|Маринованная свинина на углях и кисло-сладкий рыбный соус|Marinated chargrilled pork and sweet and sour fish sauce
+145|Gà chiên xù|Наггетсы из куриной грудки|Fried chicken breast nuggets
+165|Cá chiên giòn và khoai tây chiên|Жареная рыба с картофелем фри|Fish and chips
+115|Cơm sườn|Вьетнамский рис со свининой|Vietnamese grilled pork and rice|Свинина на гриле, яйцо и рис на пару|Grilled pork, egg and steamed rice
+155|Gà xào Hạt điều|Жареная курица с кешью|Stir-fried chicken with cashews|В русском тексте также указаны морепродукты. Уточните состав|The Russian menu mentions seafood. Please confirm ingredients
+165|Cá kho|Рыба в глиняном горшочке|Clay pot fish|Тушится в карамельном соусе, подаётся с горячим рисом на пару|Simmered in caramel sauce with hot steamed rice
+165|Mì trứng xào hải sản|Жареная яичная лапша с морепродуктами|Stir-fried seafood egg noodles|Креветки, кальмар, морковь и бок-чой|Shrimp, squid, carrot and bok choy
+145|Thịt lợn kho cùng trứng|Тушёная свинина с яйцами|Braised pork with eggs|С горячим рисом на пару|With hot steamed rice
+165|Bò xào lúc lắc|Говядина люк лак|Vietnamese shaking beef|Кубики говядины, сладкий перец, лук, дроблёный перец и картофель фри|Beef cubes, capsicum, onion, crushed pepper and fries
+#Гриль|BBQ
+179|Tôm nướng|Креветки барбекю|BBQ shrimp
+179|Mực nướng|Кальмар на гриле|Grilled squid
+189|Cá Hồng nướng|Красный люциан на гриле|Grilled red snapper|В русском меню указана красная тилапия. Уточните вид рыбы|Russian menu lists red tilapia. Please confirm the fish
+220|Cá Bớp nướng|Кобия на гриле|Grilled cobia
+175|Cá Thu nướng|Скумбрия на гриле|Grilled mackerel
+175|Cá Ngừ nướng|Тунец на гриле|Grilled tuna
+175|Cá Nhồng nướng|Барракуда на гриле|Grilled barracuda
+#Паста|Pasta
+105|Mì Ý Sốt cà chua|Неаполитана|Napoletana|Томатный соус и пармезан|Tomato sauce and parmesan
+175|Mì Ý Sốt kem|Карбонара|Carbonara|Сливки, бекон, желток, грибы, лук, ветчина, оливковое масло и пармезан|Cream, bacon, egg yolk, mushrooms, onion, ham, olive oil and parmesan
+175|Mì Ý Bò bằm|Спагетти болоньезе|Spaghetti Bolognese|Говяжий фарш, томатный соус и пармезан|Minced beef, tomato sauce and parmesan
+185|Mì Ý Hải sản|Спагетти с морепродуктами|Seafood spaghetti|Креветки, кальмар, томатный соус и пармезан|Prawns, squid, tomato sauce and parmesan
+250|mỳ ý hải sản sốt pesto|Паста с морепродуктами и песто|Seafood pasta with pesto
+#Вегетарианское|Vegetarian
+115|Mì trứng xào rau củ|Жареная яичная лапша с овощами|Sautéed egg noodles with vegetables
+115|Cơm chiên rau củ|Жареный рис с овощами|Vegetable fried rice
+120|Nấm kho|Тушёные грибы с белым рисом на пару|Braised mushrooms with steamed rice
+105|Tàu hũ xào sả|Жареный тофу с лемонграссом|Fried tofu with lemongrass|Овощной микс и рис на пару|Mixed vegetables and steamed rice
+105|Đậu Hũ Chiên Sốt Cà|Тофу с томатным соусом и рисом на пару|Tofu with tomato sauce and steamed rice
+130|Cà ry rau củ và đậu hũ|Овощное карри с тофу и рисом на пару|Vegetable curry with tofu and steamed rice
+95|Chả giò chay|Жареные овощные спринг-роллы|Fried vegetable spring rolls
+80|Gỏi cuốn trái cây|Свежие фруктовые спринг-роллы|Fresh fruit spring rolls
+75|Rau muống xào tỏi|Жареный водяной шпинат с чесноком|Stir-fried water spinach with garlic
+135|Nấm xào rau củ|Грибы с овощами|Stir-fried mushrooms and vegetables|Огурцы, лук, брокколи и белый рис на пару|Cucumbers, onions, broccoli and steamed rice
+#Сеты|Sets
+249||Сет 1 · 1 гость|Set 1 · 1 guest|Жареные спринг-роллы со свининой;Говядина люк лак с картофелем фри;Пиво или сок|Fried pork spring rolls;Shaking beef with fries;Beer or juice|Chả giò thịt;Bò xào lúc lắc
+359||Сет 2 · 2 гостя|Set 2 · 2 guests|Жареные спринг-роллы с морепродуктами;Свинина и тофу в томатном соусе;Пиво или сок;Жареный рис с курицей или говядиной;Пиво или сок|Fried seafood spring rolls;Pork and tofu in tomato sauce;Beer or juice;Chicken or beef fried rice;Beer or juice|Chả giò hải sản;Thịt và đậu hũ sốt cà chua;;Cơm chiên Gà hoặc Bò
+989||Сет 3 · 4 гостя|Set 3 · 4 guests|Салат из зелёной папайи с креветками;Свежие спринг-роллы с креветками;Креветки и кальмары в кисло-сладком соусе;Красный люциан в кисло-сладком соусе;Жареный рис с морепродуктами;Жареная яичная лапша с морепродуктами;Пиво или сок|Green papaya and shrimp salad;Fresh prawn spring rolls;Sweet and sour shrimp and squid;Sweet and sour red snapper;Seafood fried rice;Stir-fried seafood egg noodles;Beer or juice|Gỏi đu đủ với tôm;Gỏi cuốn Tôm;Hải sản xào chua ngọt;Cá Hồng Sốt Chua Ngọt;Cơm chiên hải sản;Mì trứng xào hải sản
+1590||Сет 4 · 4 гостя|Set 4 · 4 guests|Салат из зелёной папайи с креветками;Свежие спринг-роллы с креветками;Креветки барбекю;Красный люциан на гриле (в русском меню — тилапия);Жареный рис с креветками и ананасом;Красный люциан с тамариндом;Бутылка вина Genesis, Чили|Green papaya and shrimp salad;Fresh prawn spring rolls;BBQ shrimp;BBQ red snapper (Russian menu lists tilapia);Pineapple fried rice with shrimp;Red snapper with tamarind sauce;Bottle of Genesis wine from Chile|Gỏi đu đủ với tôm;Gỏi cuốn Tôm;Tôm nướng BBQ;Cá Hồng nướng BBQ;Cơm Chiên Tôm Dứa;Cá Hồng Sốt Me
+#Десерты|Desserts
+90|Trái cây theo mùa|Тарелка сезонных фруктов|Seasonal fruit plate
+90|Chuối đốt rượu|Бананы фламбе с ромом|Bananas flambé with rum
+80||Блинчики с бананом|Banana crêpes|В русском меню указано манго, в английском — шоколад. Уточните начинку|Russian menu lists mango, English lists chocolate. Please confirm filling
+30||Мороженое · 1 шарик|Ice cream · 1 scoop|Ванильное. Шоколадное указано в английском меню, кокосовое в русском. Уточните вкусы|Vanilla. English menu lists chocolate, Russian lists coconut. Please confirm flavours
+#Кофе|Coffee
+30||Чёрный кофе|Black coffee|Горячий или со льдом|Hot or iced
+40||Кофе со сгущённым молоком|Coffee with condensed milk|Горячий или со льдом|Hot or iced
+60||Кокосовый кофе|Coconut coffee
+60||Яичный кофе|Egg coffee
+#Соки|Juices
+40||Сок лайма|Lime juice
+40||Апельсиновый сок|Orange juice
+40||Арбузный сок|Watermelon juice
+40||Сок манго|Mango juice
+40||Сок маракуйи|Passion fruit juice
+40||Ананасовый сок|Pineapple juice
+40||Свежий кокос|Fresh coconut
+#Смузи|Smoothies
+60||Авокадо|Avocado
+60||Манго|Mango
+70||Смузи микс|Mixed smoothie
+#Прохладительные|Soft drinks
+20||Содовая|Soda
+20||Тоник|Tonic
+20||Кока-кола Zero|Coke Zero
+20||Спрайт|Sprite
+#Коктейли|Cocktails
+125||Маргарита|Margarita|Текила, трипл-сек, лайм, сироп|Tequila, triple sec, lime, syrup
+125||Виски сауэр|Whiskey Sour|Виски, сок лайма, сахар|Whiskey, lime juice, sugar
+125||Лонг-Айленд айс ти|Long Island Ice Tea|Джин, ром, водка, текила, трипл-сек, кола|Gin, rum, vodka, tequila, triple sec, Coke
+125||Отвёртка|Screwdriver|Водка, апельсиновый сок|Vodka, orange juice
+125||Том Коллинз|Tom Collins|Джин, сок лайма, сахар, содовая|Gin, lime juice, sugar, soda
+125||Мохито|Mojito|Белый ром, мята, долька лайма, сахар, содовая|White rum, mint leaf, lime wedge, sugar, soda
+125||Пина колада|Piña Colada|Ром, Malibu, ананас, кокос, сироп|Rum, Malibu, pineapple, coconut, syrup
+125||Дайкири|Daiquiri|Ром, лимонный сок, сироп|Rum, lemon juice, syrup
+125||Голубая лагуна|Blue Lagoon|Ром, блю кюрасао, сок лайма, Sprite|Rum, blue curaçao, lime juice, Sprite
+#Крепкие напитки|Spirits
+75||Bacardi|Bacardi
+70||Водка Sminoff|Vodka Sminoff
+75||Джин Gordon|Gin Gordon
+80||Текила|Tequila
+135||Jack Daniel|Jack Daniel
+85||Jameson|Jameson
+75||Jimbean|Jimbean
+#Вино|Wine
+95||Бокал вина|Wine by the glass|Красное или белое|Red or white
+290||Da Lat · бутылка|Da Lat · bottle|Вьетнам|Vietnam
+490||Genesis · бутылка|Genesis · bottle|Чили|Chile
+#Пиво|Beer
+35||Hanoi|Hanoi beer
+30||Tiger|Tiger
+30||Saigon|Saigon beer
+25||Bivina|Bivina
+#Happy Hour · 12:00–16:00|Happy Hour · 12:00–16:00
+79|Phở bò / Phở gà|Фо с говядиной или курицей|Beef or chicken pho
+109|Phở hải sản|Фо с морепродуктами|Seafood pho
+79||Дроблёный рис со свининой|Broken rice with pork
+89|Cơm chiên Gà hoặc Bò|Жареный рис с говядиной или курицей|Beef or chicken fried rice
+109|Cơm chiên hải sản|Жареный рис с морепродуктами|Seafood fried rice
+79||Свежая лапша со свининой|Fresh noodles with pork
+79||Жареная лапша с говядиной или курицей|Fried noodles with beef or chicken
+110||Жареная лапша с морепродуктами|Fried seafood noodles
+99|Súp Tom Yum Kiểu Thái|Суп том ям|Tom Yum soup
+30||Сок|Juice
+40||Смузи|Smoothies
+25||Bivina (Saigon)|Bivina (Saigon)
+#Витрина на льду|On ice
+?80||Тигровые креветки|Tiger prawns
+?175||Креветки|Shrimp
+?175||Скумбрия|Mackerel
+?220||Кобия|Cobia
+?175||Барракуда|Barracuda
+?175||Тунец|Tuna
+?180||Кальмар|Squid
+?||Устрицы|Oysters
+?||Морские гребешки|Scallops
+`.trim(), groups=[], $=id=>document.getElementById(id), q=$('q'), nav=document.querySelector('nav'), fav=$('fav')
+let l=0, category=-1, only=false, saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.vento1||'[]'));l=+(localStorage.ventoLang==='1')}catch{}
+raw.split('\n').forEach((s,id)=>{if(s.startsWith('#'))groups.push({names:s.slice(1).split('|'),items:[]});else groups.at(-1).items.push({id,a:s.split('|')})})
+const t=(a,b)=>l?b:a, norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
+function choose(n,stars=false){category=n;only=stars;q.value='';render();document.querySelector('aside').scrollIntoView()}
+function render(){
+document.documentElement.lang=t('ru','en');$('lang').textContent=t('EN','RU');$('title').textContent=t('Меню','Menu')
+q.placeholder=t('Найти блюдо или ингредиент','Find a dish or ingredient');q.setAttribute('aria-label',q.placeholder)
+fav.textContent='♥ '+saved.size;fav.setAttribute('aria-label',t('Избранное','Favourites'));fav.setAttribute('aria-pressed',only)
+let names=[t('Все','All'),...groups.map(g=>g.names[l])]
+nav.innerHTML='<select aria-label="'+t('Разделы','Categories')+'"><option value="-1">'+t('Разделы','Categories')+'</option>'+names.slice(1).map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select>'
+nav.firstChild.onchange=e=>choose(+e.target.value)
+for(let i of [-1,8,5,10,14,18,...groups.map((g,i)=>i).filter(i=>![8,5,10,14,18].includes(i))]){
+let b=document.createElement('button');b.textContent=names[i+1];b.setAttribute('aria-pressed',i===category&&!only);b.onclick=()=>choose(i);nav.append(b)}
+let current=nav.querySelector('[aria-pressed=true]');nav.scrollLeft=current?Math.max(0,current.offsetLeft-nav.offsetLeft-140):0
+let count=0,html=''
+groups.forEach(({names,items},i)=>{
+if(category!==-1&&category!==i)return
+let rows=items.filter(({id,a})=>(!only||saved.has(id))&&norm([...names,...a].join(' ')).includes(norm(q.value.trim())))
+if(!rows.length)return
+count+=rows.length
+html+='<h2>'+names[l]+'</h2>'
+if(i===19)html+='<p>'+t('Цифры на табличках приведены как на витрине. Уточните у официанта единицу расчёта, цену и наличие.','Numbers as displayed. Ask your server about units, prices and availability.')+'</p>'
+html+='<section>'
+for(let {id,a} of rows){
+let [price,vi]=a,name=a[2+l],desc=a[4+l],v=a[6]?.split(';'),star=saved.has(id)
+let cost=price.startsWith('?')?price.slice(1)||t('Уточнить','Ask'):Number(price*1000).toLocaleString('ru-RU')+' ₫'
+html+='<article><div><h3>'+name+'</h3>'+(vi?'<i lang="vi">'+vi+'</i>':'')+'</div><div><strong>'+cost+'</strong><button data-id="'+id+'" aria-label="'+t('Избранное','Favourite')+' · '+name+'" aria-pressed="'+star+'">'+(star?'♥':'♡')+'</button></div>'
+if(v)html+='<ul>'+desc.split(';').map((d,j)=>'<li>'+d+(v[j]?'<i lang="vi">'+v[j]+'</i>':'')+'</li>').join('')+'</ul>'
+else if(desc)html+='<p>'+desc+'</p>'
+if(price==='?')html+='<p>'+t('Уточнить у официанта','Ask your server')+'</p>'
+html+='</article>'}
+html+='</section>'})
+$('info').textContent=(only?t('Избранное','Favourites'):t('Позиций','Items'))+' · '+count+'   /   VND'
+$('list').innerHTML=html||'<h2>'+t('Здесь пока пусто','Nothing here yet')+'</h2><button onclick="choose(-1)">'+t('Всё меню','Full menu')+'</button>'
+}
+$('list').onclick=e=>{if(!e.target.dataset.id)return;let id=+e.target.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.vento1=JSON.stringify([...saved])}catch{}render()}
+q.oninput=()=>{category=-1;only=false;render();document.querySelector('aside').scrollIntoView()}
+fav.onclick=()=>choose(-1,!only);$('happy').onclick=()=>choose(18)
+$('lang').onclick=()=>{l=1-l;try{localStorage.ventoLang=l}catch{}render()};render()
+</script></html>
