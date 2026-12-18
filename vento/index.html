@@ -30,6 +30,18 @@ dialog p{font-size:13px}
 .menurow b{font:normal clamp(21px,5vw,32px) Georgia}
 #happy{background:#143e3d;color:white;font-size:clamp(12px,2.9vw,15px);padding:8px 12px}
 @media(max-width:500px){.hero img{object-position:42% center}.hero:after{background:linear-gradient(transparent 34%,rgba(6,19,16,.5) 62%,rgba(6,19,16,.96))}}
+
+article.deal{position:relative;grid-template-columns:minmax(0,1fr);align-content:start}
+article.deal.withPhoto{grid-template-columns:clamp(74px,22vw,98px) minmax(0,1fr)}
+.deal .photo{grid-row:1/3}
+.deal h3{padding-right:34px}
+.deal .money{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;justify-content:flex-start}
+.deal .money button{position:absolute;top:10px;right:-8px;margin:0}
+.deal del{color:#596660;font-size:14px;text-decoration-thickness:1.5px;white-space:nowrap}
+.deal strong{font-size:17px;color:#993713}
+.saving{border-radius:8px;background:#dceee2;color:#145336;font-size:13px;font-weight:700;padding:3px 7px}
+.deal .explain{grid-column:1/-1;font-size:13px}
+@media(max-width:480px){.deal.withPhoto .photo{grid-row:1}.deal .money{grid-column:1/-1}.deal strong{font-size:16px}}
 </style>
 <header><h1>Vento<small>RESTAURANT</small></h1><select id="lang"><option value="0">Русский</option><option value="2">Tiếng Việt</option><option value="1">English</option></select><select id="currency"><option value="VND">₫ VND</option><option value="USD">$ USD</option><option value="RUB">₽ RUB</option></select></header>
 <main><div class="hero"><img src="boat.webp" fetchpriority="high" alt="" id="boat">
@@ -221,6 +233,19 @@ function costOf(price){
  const usd=code==='USD'
  return '≈ '+new Intl.NumberFormat(document.documentElement.lang,{style:'currency',currency:code,currencyDisplay:'narrowSymbol',maximumFractionDigits:usd?2:0,minimumFractionDigits:usd?2:0}).format(amount/fx.VND*(usd?1:fx.RUB))
 }
+// Regular menu entries corresponding to the 12 chalkboard offers, in display order.
+const regularRows=[[29,30],[31],[43],[35],[34],[40],[33],[46],[28],[83,84,85,86,87,88],[90,91,92],[119]]
+const menuRows=groups.flatMap(group=>group.items)
+function comparePrice(row,price){
+ const regular=regularRows[row].map(n=>Number(menuRows[n-1].a[0]))
+ const low=Math.min(...regular), high=Math.max(...regular)
+ if(low<=Number(price))return ''
+ const percent=value=>Math.round(100*(1-price/value))
+ const range=low!==high
+ const old=costOf(low)+(range?' – '+costOf(high):'')
+ const saving='−'+percent(low)+(range?'–'+percent(high):'')+'%'
+ return '<del aria-label="'+t('Обычная цена','Regular price','Giá thường')+' '+old+'">'+old+'</del><strong>'+costOf(price)+'</strong><span class="saving">'+saving+'</span>'
+}
 let requested=false
 async function refresh(){
  if(requested||currency.value==='VND')return
@@ -264,8 +289,12 @@ for(let {id,a,photo} of rows){
 let [price,vi]=a,name=a[l===2?7:2+l],desc=a[l===2?8:4+l],v=a[6]?a[6].split(';'):null
 if(l===2){vi='';if(v)v=[]}let star=saved.has(id)
 let cost=price.startsWith('?')?price.slice(1)||t('Уточнить','Ask','Hỏi giá'):costOf(price)
+const offer=i===18?items.findIndex(item=>item.id===id):-1
+const deal=offer<0?'':comparePrice(offer,price)
 let thumb=photo?'<button class="photo" aria-label="'+t('Увеличить','Enlarge','Phóng to')+' · '+name+'"><img loading="lazy" decoding="async" src="food/'+photo+'.webp" alt="'+name+'"></button>':''
-html+='<article class="'+(photo?'withPhoto':'')+'">'+thumb+'<div><h3>'+name+'</h3>'+(vi?'<i lang="vi">'+vi+'</i>':'')+'</div><div class="money"><strong>'+cost+'</strong><button data-id="'+id+'" aria-label="'+t('Избранное','Favourite','Yêu thích')+' · '+name+'" aria-pressed="'+star+'">'+(star?'♥':'♡')+'</button></div>'
+html+='<article class="'+(photo?'withPhoto':'')+(deal?' deal':'')+'">'+thumb+'<div><h3>'+name+'</h3>'+(vi?'<i lang="vi">'+vi+'</i>':'')+'</div><div class="money">'+(deal||'<strong>'+cost+'</strong>')+'<button data-id="'+id+'" aria-label="'+t('Избранное','Favourite','Yêu thích')+' · '+name+'" aria-pressed="'+star+'">'+(star?'♥':'♡')+'</button></div>'
+if(deal&&offer===6)html+='<p class="explain">'+t('Обычная цена указана для лапши с говядиной.','Regular price shown for beef noodles.','Giá thường áp dụng cho mì bò.')+'</p>'
+if(deal&&offer===10)html+='<p class="explain">'+t('Обычная цена зависит от вида смузи.','Regular price varies by flavour.','Giá thường tùy loại sinh tố.')+'</p>'
 if(v)html+='<ul>'+desc.split(';').map((d,j)=>'<li>'+d+(v[j]?'<i lang="vi">'+v[j]+'</i>':'')+'</li>').join('')+'</ul>'
 else if(desc)html+='<p>'+desc+'</p>'
 if(price==='?')html+='<p>'+t('Уточнить у официанта','Ask your server','Vui lòng hỏi nhân viên')+'</p>'
