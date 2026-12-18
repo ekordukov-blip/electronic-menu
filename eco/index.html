@@ -196,6 +196,9 @@ raw.split('\n').forEach((s,id)=>{
  else {const a=s.split('|');groups.at(-1).items.push({id,a,photo:a[9]})}
 })
 const t=(a,b,c)=>[a,b,c][l], norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
+function searchKey(value){
+ return norm(value.toLowerCase().normalize('NFC').replaceAll('tôm','shrimp tôm')).replace(/кревет(?:ок|к(?:ами|ах|ам|ой|ою|а|и|у|е)?)(?![а-яё])|\b(?:prawns?|shrimps?)\b/g,'shrimp')
+}
 function choose(n,inCart=false){category=n;only=inCart;q.value='';render();window.scrollTo(0,window.scrollY+document.querySelector('main').getBoundingClientRect().bottom)}
 const lang=$('lang'), currency=$('currency')
 let fx={"time": 1797552151, "VND": 26071.966311, "RUB": 83.315541}
@@ -268,7 +271,7 @@ let current=nav.querySelector('[aria-pressed=true]');nav.scrollLeft=current&&cat
 let count=0,html=''
 groups.forEach(({names,items},i)=>{
 if(category!==-1&&category!==i)return
-let rows=items.filter(({id,a})=>(!only||cart.has(id))&&norm([...names,...a].join(' ')).includes(norm(q.value.trim())))
+let rows=items.filter(({id,a})=>(!only||cart.has(id))&&searchKey([...names,...a].join(' ')).includes(q.value.trim().toLowerCase()==='tôm'?'shrimp':searchKey(q.value.trim())))
 if(!rows.length)return
 count+=rows.length
 html+='<h2>'+names[l]+'</h2>'
@@ -309,5 +312,8 @@ q.oninput=()=>{category=-1;only=false;render();window.scrollTo(0,window.scrollY+
 cartButton.onclick=()=>choose(-1,!only)
 lang.onchange=()=>{l=+lang.value;try{localStorage.cafeEcoLang=l}catch{}render()}
 currency.onchange=()=>{try{localStorage.cafeEcoCurrency=currency.value}catch{}render();refresh()}
-render();refresh()
+q.value=new URLSearchParams(location.search).get('q')||''
+if(q.value)q.oninput()
+else render()
+refresh()
 </script></html>
